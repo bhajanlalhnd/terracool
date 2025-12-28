@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terracool | The Future of Natural Cooling</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E76F51; --secondary: #40916C; --accent: #E9C46A;
+            --dark: #1B4332; --light: #F8F9FA; --mint: #D8E2DC; --glass: rgba(255,255,255,0.9);
+            --terracotta:#E76F51; --soft:#FDF6EC;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit','Poppins',sans-serif; background: var(--mint); color: var(--dark); overflow-x: hidden; }
+        .leaf-container { position: fixed; width: 100%; height: 100%; pointer-events: none; z-index: -1; top: 0; }
+        .leaf { position: absolute; width: 30px; height: 30px; background: var(--secondary); border-radius: 0 100%; opacity: 0.3; animation: drift 15s linear infinite;}
+        @keyframes drift { 0%{transform:translateY(100vh) rotate(0deg); opacity:0;} 50%{opacity:0.4;} 100%{transform:translateY(-10vh) rotate(360deg); opacity:0;} }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-between; align-items: center;
+              padding: 15px 8%; background: var(--glass); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05);}
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+        .nav-links a { margin-left: 25px; font-weight: 600; color: var(--dark); transition: 0.3s; text-decoration: none;}
+        .hero { min-height:100vh; background:linear-gradient(135deg,#fdfcfb 0%,#e2d1c3 100%); display: flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:80px 10%;}
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4.5rem; line-height: 1.1; margin-bottom:20px; color: #1D3557;}
+        .hero p { max-width: 600px; font-size: 1.2rem; margin-bottom: 40px; opacity: 0.8;}
+        .section-tag { color: var(--secondary); font-weight: 800; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px;}
+        .btn,.btn-primary { background:var(--terracotta); color:#fff; padding:15px 35px; border-radius:50px; font-weight:700; margin-top: 20px; 
+            transition:0.4s; cursor:pointer; border:none; text-transform:uppercase; letter-spacing: 1px; text-decoration:none; box-shadow:0 10px 20px rgba(231, 111, 81, 0.15);}
+        .btn-primary {margin-top:0;}
+        #dashboard { display:none; padding:90px 8%; background:#fdfdfd;}
+        .section-title { text-align:center; font-size:2.2rem; color:var(--dark); margin-bottom:20px;}
+        .section-sub { text-align:center; max-width:750px; margin:0 auto 60px; font-size:1.05rem;}
+        .price-card { background:var(--mint); padding:40px; border-radius:25px; text-align:center; max-width:500px; margin:0 auto 70px;}
+        .price { font-size:3rem; font-weight:700; color:var(--terracotta); margin:15px 0;}
+        .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px;}
+        .card { background:#fff; padding:35px; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,0.05); transition:0.3s;}
+        .card:hover{transform:translateY(-8px);}
+        .card h3{ color:var(--dark); margin-bottom:12px;}
+        .modal { display:none; position:fixed; z-index:2000; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.14);  align-items:center; justify-content:center;}
+        .modal [role="dialog"] { background:#fff; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.12); padding:40px 28px 32px; max-width:90vw; min-width:300px; text-align:center;}
+        .modal input[type="text"] {width:95%;padding:12px;margin:12px 0 22px;border-radius:8px;border:1.5px solid #ccc;}
+        .modal .btn {margin:6px 10px 0 0;min-width:120px;}
+        .modal .btn-primary {margin-top:0;}
+        .modal .big-check {font-size:2.2rem;}
+        @media (max-width:900px) { .modal [role="dialog"]{padding:24px 4vw;} }
+        .journey { background: var(--dark); color: white; border-radius: 50px; margin: 0 2% 100px; }
+        .journey-content { display: flex; align-items: center; flex-wrap: wrap; gap: 50px; padding: 80px 8%;}
+        .journey-box { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; margin-bottom: 20px; border-left: 5px solid var(--secondary);}
+        .stat-circle { width: 150px; height: 150px; border-radius: 50%; border: 4px dashed var(--accent); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 20px auto; animation: rotate 20s linear infinite;}
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .contact-container { background: white; padding: 80px 8%; border-radius: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 50px;}
+        input, select, textarea { width: 100%; padding: 15px; margin: 10px 0 20px; border-radius: 12px; border: 2px solid #eee; font-family: inherit;}
+        footer { padding: 50px 8%; text-align: center; background: var(--dark); color: white; margin-top:80px; }
+    </style>
+</head>
+<body>
+    <div class="leaf-container" id="leafContainer"></div>
+    <nav>
+        <div class="logo">TERRACOOL</div>
+        <div class="nav-links">
+            <a href="#about">The Idea</a>
+            <a href="#journey">Our Journey</a>
+            <button onclick="logout()" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.8rem; margin-left: 20px;">Client Login</button>
+        </div>
+    </nav>
+    <!-- LANDING / LOGIN SCREEN -->
+    <section class="hero" id="loginScreen" style="display:flex;">
+        <h1>Terracool</h1>
+        <p>
+            We redesign homes to cool naturally — using ancient architectural wisdom,
+            modern climate technology, and sustainable design.
+        </p>
+        <button class="btn" onclick="login()">Continue</button>
+    </section>
+
+    <!-- DASHBOARD AFTER LOGIN -->
+    <section id="dashboard" style="display:none;">
+        <h2 class="section-title">Your Terracool Dashboard</h2>
+        <p class="section-sub">
+            Welcome to a platform where your home is designed to breathe, not fight the climate.
+        </p>
+        <div class="price-card">
+            <h3>Initial Consultation & Climate Assessment</h3>
+            <div class="price">₹1000</div>
+            <p>
+            Includes climate study, airflow analysis, AR visualization,
+            and a personalized cooling roadmap for your home.
+            </p>
+            <button class="btn" onclick="openConsultation()">proceed to consultation</button>
+        </div>
+        <h2 class="section-title">Our Services & Features</h2>
+        <p class="section-sub">
+            Beyond cooling — we design complete, comfortable, and culturally rooted living spaces.
+        </p>
+        <div class="cards">
+            <div class="card">
+                <h3>Passive Cooling Architecture</h3>
+                <p>
+                    Jalis, mini-courtyards, wind corridors, airflow shafts,
+                    and thermal mass planning inspired by ancient Indian & Greek homes.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Customizable Jali Screens</h3>
+                <p>
+                    Design your own jali patterns — modern, traditional, or fusion —
+                    optimized for airflow, privacy, and aesthetics.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Interior Design (Heritage + Modern)</h3>
+                <p>
+                    Cooling-friendly interiors using terracotta floors,
+                    breathable walls, natural colors, and modern layouts.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Climate-Based Home Design</h3>
+                <p>
+                    Each home is designed using local climate data —
+                    Rajasthan heat, Kerala humidity, Delhi pollution, Mumbai moisture.
+                </p>
+            </div>
+            <div class="card">
+                <h3>AR & 3D Home Visualization</h3>
+                <p>
+                    See airflow, temperature movement, and cooling performance
+                    before a single brick is laid.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Sustainable Materials Marketplace</h3>
+                <p>
+                    A curated platform connecting you with trusted companies
+                    for terracotta, cool bricks, eco-paints, and green materials.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Retrofitting for Existing Homes</h3>
+                <p>
+                    Affordable upgrades for 70–100 yard homes —
+                    without demolishing or rebuilding.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Long-Term Guidance & Maintenance</h3>
+                <p>
+                    We don’t disappear after design —
+                    we help you maintain cooling efficiency over time.
+                </p>
+            </div>
+        </div>
+        <!-- JOIN THE COOL REVOLUTION Contact form -->
+        <section class="section" id="contact" style="padding: 0 8%;margin-top:50px;">
+            <div class="contact-container">
+                <div style="text-align: left;">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 style="font-size: 3rem; color: var(--dark);">Join the <br>Cool Revolution</h2>
+                </div>
+                <form onsubmit="showComingSoon(event)">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <select required>
+                        <option disabled selected>Home Size</option>
+                        <option>Small Apartment</option>
+                        <option>Independent House</option>
+                    </select>
+                    <button class="btn btn-primary" style="width: 100%;">Coming Soon</button>
+                </form>
+            </div>
+        </section>
+    </section>
+
+    <!-- MODALS: CONSULTATION / PAYMENT / THANKYOU -->
+    <div id="modalConsult" class="modal">
+      <div role="dialog">
+        <h2>Consultation</h2>
+        <p>Proceed to book your consultation.<br>Fee: <b>₹1000</b></p>
+        <button class="btn btn-primary" onclick="openPayment()">Proceed</button>
+        <button class="btn" style="background: var(--dark);" onclick="closeModals()">Close</button>
+      </div>
+    </div>
+    <div id="modalPayment" class="modal">
+      <div role="dialog">
+        <h2>Payment</h2>
+        <p>Pay <b>₹1000</b> to continue</p>
+        <input type="text" placeholder="UPI / Card Number" id="payInput">
+        <br>
+        <button class="btn btn-primary" onclick="paymentSuccess()">Pay Now</button>
+        <button class="btn" style="background: var(--dark);" onclick="closeModals()">Close</button>
+      </div>
+    </div>
+    <div id="modalThankyou" class="modal">
+      <div role="dialog">
+        <h2 class="big-check">✅</h2>
+        <h3 style="color: var(--secondary)">Payment Successful</h3>
+        <p>Thank you for booking your consultation!<br>Our team will contact you soon.</p>
+        <button class="btn btn-primary" onclick="closeModals()">Close</button>
+      </div>
+    </div>
+    <!-- JOURNEY SECTION -->
+    <section class="journey" id="journey">
+        <div class="journey-content">
+            <div class="journey-text">
+                <span class="section-tag" style="color: var(--accent);">Youth Ideathon 2025</span>
+                <h2>Innovation Journey</h2>
+                <div class="journey-box">
+                    <h4>The Mission</h4>
+                    <p>Turning traditional cooling into a high-tech business model for sustainable cities.</p>
+                </div>
+            </div>
+            <div style="flex: 1; text-align: center;">
+                <div class="stat-circle">
+                    <span style="font-size: 2rem; font-weight: 800; color: var(--accent);">100%</span>
+                    <span style="font-size: 0.7rem;">NATURAL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="logo" style="color: white;">TERRACOOL</div>
+        <p style="margin: 20px 0; opacity: 0.6;">Ancient Wisdom. Modern Science. Future Comfort.</p>
+    </footer>
+    <script>
+        // Leaves
+        const container = document.getElementById('leafContainer');
+        for (let i = 0; i < 15; i++) {
+            const leaf = document.createElement('div');
+            leaf.className = 'leaf';
+            leaf.style.left = Math.random() * 100 + 'vw';
+            leaf.style.animationDelay = Math.random() * 10 + 's';
+            container.appendChild(leaf);
+        }
+        function login(){
+            document.getElementById("loginScreen").style.display="none";
+            document.getElementById("dashboard").style.display="block";
+            window.scrollTo(0,0);
+        }
+        function logout(){
+            document.getElementById("dashboard").style.display="none";
+            closeModals();
+            document.getElementById("loginScreen").style.display="flex";
+            window.scrollTo(0,0);
+        }
+        function openConsultation(){
+            closeModals();
+            document.getElementById("modalConsult").style.display="flex";
+        }
+        function openPayment(){
+            closeModals();
+            document.getElementById("modalPayment").style.display="flex";
+        }
+        function paymentSuccess(){
+            var val = document.getElementById("payInput").value.trim();
+            if(val.length<3){
+                alert("Please enter a valid UPI or Card ID");
+                return;
+            }
+            closeModals();
+            document.getElementById("modalThankyou").style.display="flex";
+        }
+        function closeModals(){
+            ["modalConsult","modalPayment","modalThankyou"].forEach(function(id){
+                document.getElementById(id).style.display="none";
+            });
+        }
+        // Coming Soon button
+        function showComingSoon(e){
+            e.preventDefault();
+            alert("Coming Soon! You will be able to submit your interest in the next version.");
+            return false;
+        }
+    </script>
+</body>
+</html>
